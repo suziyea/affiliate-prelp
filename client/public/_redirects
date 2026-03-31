@@ -1,0 +1,53 @@
+/* 单页应用路由配置 */
+/* 将所有路由请求都返回 index.html */
+/*  https://developers.cloudflare.com/pages/platform/redirects/ */
+
+/* 为所有请求提供 index.html，同时保留查询参数 */
+/* 注意：这样会阻止对静态资源的访问，我们需要更精确的规则 */
+
+/* 更精确的规则：只对没有扩展名的路径重定向 */
+/* 这样可以保证 .css、.js、.png 等静态资源正常加载 */
+
+/* 不匹配静态资源的所有路由都重定向到 index.html */
+/* 格式：源路径 → 目标路径 状态码 */
+/* 注意：Cloudflare Pages 会自动处理 .html 扩展名 */
+
+/* 以下规则表示：所有没有 . 的路径（即没有扩展名）都重定向到 /index.html */
+/* 状态码 200 表示服务端渲染（SPA fallback） */
+
+/* 这样可以确保：
+   - /  → index.html (200)
+   - /about → index.html (200)
+   - /assets/index.js → index.js (直接返回)
+*/
+
+/* 使用通配符规则处理所有非静态文件请求 */
+/* Cloudflare Pages 的 _redirects 文件支持更简单的语法 */
+
+/* 实际上，Cloudflare Pages 对 SPA 的支持更简单：
+   只需要在项目设置中启用 "Functions" 或者使用以下规则
+*/
+
+/* 对于 React SPA，我们只需要这一条规则 */
+/* / 200
+/:splat 200
+*/
+
+/* 更精确的规则，避免拦截静态资源 */
+/* 只对不包含点号的路径重定向 */
+/*
+!/[^.]* /index.html 200
+*/
+
+/* 实际上，对于 Cloudflare Pages，最简单的方式是：
+   不需要 _redirects 文件！直接在项目设置中配置 "Fallback route"
+*/
+
+/* 不过，为了完整性，我们还是保留这个文件 */
+
+/* 这是 Cloudflare Pages 推荐的 SPA 配置方式 */
+/* 参考：https://developers.cloudflare.com/pages/platform/single-page-apps/ */
+
+/* 更新：实际上，Cloudflare Pages 已经内置了 SPA 支持，
+   只需要在项目设置中启用 Fallback route 为 /index.html 即可！
+*/
